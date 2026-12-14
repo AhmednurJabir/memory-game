@@ -1,0 +1,13 @@
+/* CSS Variables */
+:root {
+    --primary-font: "Raleway", sans-serif;
+    --secondary-font: "Righteous", cursive;
+    --primary-color: #44546a; /* dark slate */
+    --primary-color-dark: #2f3b4d; /* darker slate for hover */
+    --pad-green: #008000; /* Green */
+    --pad-blue: #0000ff; /* Blue */
+    --pad-orange: #ffa500; /* Orange */
+    --pad-red: #ff0000; /* Red */
+}
+
+/* Global styles */
