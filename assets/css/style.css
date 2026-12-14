@@ -66,3 +66,25 @@ nav a:hover {
     font-family: inherit;
     cursor: pointer;
 }
+
+/* Pad colors */
+
+#pad-0 {
+    border-color: var(--pad-green);
+    color: var(--pad-green);
+}
+
+#pad-1 {
+    border-color: var(--pad-blue);
+    color: var(--pad-blue);
+}
+
+#pad-2 {
+    border-color: var(--pad-orange);
+    color: var(--pad-orange);
+}
+
+#pad-3 {
+    border-color: var(--pad-red);
+    color: var(--pad-red);
+}
