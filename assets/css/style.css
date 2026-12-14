@@ -24,6 +24,13 @@ h1 {
     font-size: 3rem;
 }
 
+/* Logo image displayed next to the page title */
+
+.logo {
+    height: 1em;
+    vertical-align: middle;
+}
+
 /* Navigation */
 
 nav ul {
