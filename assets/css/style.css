@@ -1,7 +1,7 @@
 /* CSS Variables */
 :root {
     --primary-font: "Raleway", sans-serif;
-    --secondary-font: "Righteous", cursive;
+    --secondary-font: "Righteous", sans-serif;
     --primary-color: #44546a; /* dark slate */
     --primary-color-dark: #2f3b4d; /* darker slate for hover */
     --pad-green: #008000; /* Green */
@@ -11,3 +11,15 @@
 }
 
 /* Global styles */
+
+body {
+    font-family: var(--primary-font);
+    color: var(--primary-color);
+    text-align: center;
+    margin: 0;
+}
+
+h1 {
+    font-family: var(--secondary-font);
+    font-size: 3rem;
+}
