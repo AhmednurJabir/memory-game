@@ -143,6 +143,10 @@ nav a:hover {
 
 /* Larger devices (laptops and desktops, 992px and up) */
 @media screen and (min-width: 992px) {
+    #game-board {
+        max-width: 560px;
+    }
+
     .pad {
         width: 240px;
         height: 240px;
