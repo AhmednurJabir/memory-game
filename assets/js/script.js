@@ -52,10 +52,24 @@ function playSequence() {
             flashPad(sequence[i]);
         }, i * (flashTime + pauseTime));
     }
-    
+
     // Lets the player start clicking once the last pad is no longer lit
     setTimeout(function() {
         acceptingInput = true;
     }, sequence.length * (flashTime + pauseTime));
 
+}
+
+/**
+ * Starts the next round by adding a step to the sequence, updating the round number
+ * then playing the sequence
+ */
+function nextRound() {
+
+    round++;
+    document.getElementById("round").textContent = round;
+    addRandomStep();
+    document.getElementById("status").textContent = "Watch the pattern...";
+    playSequence();
+    
 }
