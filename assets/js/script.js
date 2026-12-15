@@ -101,6 +101,10 @@ function startGame() {
  */
 function checkPress(padNumber) {
 
+    if (acceptingInput === false) {
+        return;
+    }
+    
     flashPad(padNumber);
 
 }
