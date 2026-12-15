@@ -146,6 +146,8 @@ nav a:hover {
 
 .score {
     font-weight: bold;
+    display: inline-block;
+    margin: 0.5rem 1.5rem;
 }
 
 /* Media Queries */
@@ -177,7 +179,7 @@ nav a:hover {
     }
 
     body {
-        zoom: 0.75;
+        zoom: 0.74;
     }
 
     .pad {
