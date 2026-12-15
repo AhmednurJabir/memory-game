@@ -117,6 +117,18 @@ function checkPress(padNumber) {
                 nextRound();
             }, 1000);
         }
+    } else {
+        gameOver();
     }
+
+}
+
+/**
+ * Ends the game and tells the player which round they ended on/reached
+ */
+function gameOver() {
+
+    acceptingInput = false;
+    document.getElementById("status").textContent = `Wrong pad! You reached round ${round}. Press Start to play again.`;
 
 }
