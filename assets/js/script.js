@@ -14,6 +14,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
     document.getElementById("start-button").addEventListener("click", startGame);
 
+    let pads = document.getElementsByClassName("pad");
+
+    for (let i = 0; i < pads.length; i++) {
+        pads[i].addEventListener("click", function() {
+            checkPress(i);
+        });
+    }
+
 });
 
 /**
@@ -78,12 +86,21 @@ function nextRound() {
 }
 
 /**
- * Starting a new game from round 1
+ * Starts a new game from round 1
  */
 function startGame() {
 
     sequence = [];
     round = 0;
     nextRound();
+
+}
+
+/**
+ * Checks the pad the player pressed
+ */
+function checkPress(padNumber) {
+
+    flashPad(padNumber);
 
 }
