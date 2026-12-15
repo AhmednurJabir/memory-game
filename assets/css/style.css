@@ -176,6 +176,10 @@ nav a:hover {
         max-width: 560px;
     }
 
+    body {
+        zoom: 0.75;
+    }
+
     .pad {
         width: 240px;
         height: 240px;
