@@ -12,6 +12,8 @@ let pauseTime = 300;
 
 document.addEventListener("DOMContentLoaded", function() {
 
+    document.getElementById("start-button").addEventListener("click", startGame);
+
 });
 
 /**
@@ -71,5 +73,16 @@ function nextRound() {
     addRandomStep();
     document.getElementById("status").textContent = "Watch the pattern...";
     playSequence();
-    
+
+}
+
+/**
+ * Starting a new game from round 1
+ */
+function startGame() {
+
+    sequence = [];
+    round = 0;
+    nextRound();
+
 }
