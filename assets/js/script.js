@@ -104,7 +104,19 @@ function checkPress(padNumber) {
     if (acceptingInput === false) {
         return;
     }
-    
+
     flashPad(padNumber);
+
+    if (padNumber === sequence[playerIndex]) {
+        playerIndex++;
+
+        if (playerIndex === sequence.length) {
+            acceptingInput = false;
+            document.getElementById("status").textContent = "Well done! Get ready for the next round...";
+            setTimeout(function() {
+                nextRound();
+            }, 1000);
+        }
+    }
 
 }
