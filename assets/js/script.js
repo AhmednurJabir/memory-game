@@ -6,6 +6,7 @@ let round = 0;
 let bestRound = 0;
 let acceptingInput = false;
 let flashTime = 500;
+let pauseTime = 300;
 
 // Wait for the DOM to finish loading before running the game
 
@@ -35,4 +36,18 @@ function flashPad(padNumber) {
     setTimeout(function() {
         pad.classList.remove("lit");
     }, flashTime);
+}
+
+/**
+ * Plays the pad sequence by flashing each pad in a random order with a slight pause between them
+ */
+function playSequence() {
+    acceptingInput = false;
+    playerIndex = 0;
+
+    for (let i = 0; i < sequence.length; i++) {
+        setTimeout(function() {
+            flashPad(sequence[i]);
+        }, i * (flashTime + pauseTime));
+    }
 }
