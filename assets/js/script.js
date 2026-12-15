@@ -5,6 +5,7 @@ let playerIndex = 0;
 let round = 0;
 let bestRound = 0;
 let acceptingInput = false;
+let flashTime = 500;
 
 // Wait for the DOM to finish loading before running the game
 
@@ -20,5 +21,18 @@ function addRandomStep() {
 
     let randomPad = Math.floor(Math.random() * 4);
     sequence.push(randomPad);
-    
+
+}
+
+/**
+ * Lights up a pad for a certain amount of time, then turns it off again
+ */
+function flashPad(padNumber) {
+
+    let pad = document.getElementById("pad-" + padNumber);
+    pad.classList.add("lit");
+
+    setTimeout(function() {
+        pad.classList.remove("lit");
+    }, flashTime);
 }
