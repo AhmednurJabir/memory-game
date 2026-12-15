@@ -96,6 +96,28 @@ nav a:hover {
     color: var(--pad-red);
 }
 
+/* Lit state -- Makes the pad fill in with it's color when it flashes */
+
+#pad-0.lit {
+    background-color: var(--pad-green);
+    color: #ffffff;
+}
+
+#pad-1.lit {
+    background-color: var(--pad-blue);
+    color: #ffffff;
+}
+
+#pad-2.lit {
+    background-color: var(--pad-orange);
+    color: #ffffff;
+}
+
+pad-3.lit {
+    background-color: var(--pad-red);
+    color: #ffffff;
+}
+
 /* Status message */
 
 #status {

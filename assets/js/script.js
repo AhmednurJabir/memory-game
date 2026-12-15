@@ -6,7 +6,7 @@ let round = 0;
 let bestRound = 0;
 let acceptingInput = false;
 
-// Wait for the DOM to finish loading before running the game 
+// Wait for the DOM to finish loading before running the game
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -20,4 +20,5 @@ function addRandomStep() {
 
     let randomPad = Math.floor(Math.random() * 4);
     sequence.push(randomPad);
-} 
+    
+}
