@@ -36,12 +36,14 @@ function flashPad(padNumber) {
     setTimeout(function() {
         pad.classList.remove("lit");
     }, flashTime);
+
 }
 
 /**
- * Plays the pad sequence by flashing each pad in a random order with a slight pause between them
+ * Plays the sequence by flashing each pad in turn with a short pause between them
  */
 function playSequence() {
+
     acceptingInput = false;
     playerIndex = 0;
 
@@ -50,4 +52,10 @@ function playSequence() {
             flashPad(sequence[i]);
         }, i * (flashTime + pauseTime));
     }
+    
+    // Lets the player start clicking once the last pad is no longer lit
+    setTimeout(function() {
+        acceptingInput = true;
+    }, sequence.length * (flashTime + pauseTime));
+
 }
