@@ -58,6 +58,7 @@ function playSequence() {
     // Lets the player start clicking once the last pad is no longer lit
     setTimeout(function() {
         acceptingInput = true;
+        document.getElementById("status").textContent = "Your turn!";
     }, sequence.length * (flashTime + pauseTime));
 
 }
