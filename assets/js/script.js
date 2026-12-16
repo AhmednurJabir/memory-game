@@ -96,7 +96,7 @@ function playSequence() {
             return;
         }
         acceptingInput = true;
-        document.getElementById("status").textContent = "Your turn!";
+        document.getElementById("status").textContent = `Go! ${turnTimeLimit / 1000} seconds per pad`;
         startTurnTimer();
     }, sequence.length * (flashTime + pauseTime));
 
