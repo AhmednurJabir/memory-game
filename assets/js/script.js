@@ -14,7 +14,8 @@ let turnTimer;
 // Wait for the DOM to finish loading before running the game
 
 document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById("start-button").addEventListener("click", startGame);
+    let startButton = document.getElementById("start-button");
+    startButton.addEventListener("click", startGame);
 
     let pads = document.getElementsByClassName("pad");
 
@@ -41,7 +42,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /**
  * Adds a random pad number (0 to 3) to the end of the sequence
- * Pad numbers start at 0, so 0 is pad-0 (the pad labelled 1), up to 3 for pad-3 (labelled 4).
+ * Pad numbers start at 0, so 0 is pad-0 (the pad labelled 1), up
+ * to 3 for pad-3 (labelled 4).
  */
 function addRandomStep() {
     let randomPad = Math.floor(Math.random() * 4);
@@ -82,7 +84,8 @@ function flashPadLater(padNumber, delay, currentGame) {
 }
 
 /**
- * Plays the sequence by flashing each pad in turn with a short pause between them
+ * Plays the sequence by flashing each pad in turn
+ * with a short pause between them
  */
 function playSequence() {
     acceptingInput = false;
@@ -105,7 +108,7 @@ function playSequence() {
                 `Go! ${turnTimeLimit / 1000} seconds per pad`;
             startTurnTimer();
         },
-        sequence.length * (flashTime + pauseTime),
+        sequence.length * (flashTime + pauseTime)
     );
 }
 
@@ -131,8 +134,8 @@ function stopTurnTimer() {
 }
 
 /**
- * Starts the next round by adding a step to the sequence, updating the round number
- * then playing the sequence
+ * Starts the next round by adding a step to the sequence,
+ * updating the round number then playing the sequence
  */
 function nextRound() {
     round++;
