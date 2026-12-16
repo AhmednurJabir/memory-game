@@ -97,6 +97,7 @@ function playSequence() {
         }
         acceptingInput = true;
         document.getElementById("status").textContent = "Your turn!";
+        startTurnTimer();
     }, sequence.length * (flashTime + pauseTime));
 
 }
