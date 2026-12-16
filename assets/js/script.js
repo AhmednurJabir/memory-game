@@ -77,14 +77,22 @@ function playSequence() {
     acceptingInput = false;
     playerIndex = 0;
 
+    let currentGame = gameId;
+
     for (let i = 0; i < sequence.length; i++) {
         setTimeout(function() {
+            if (currentGame !== gameId) {
+                return;
+            }
             flashPad(sequence[i]);
         }, i * (flashTime + pauseTime));
     }
 
     // Lets the player start clicking once the last pad is no longer lit
     setTimeout(function() {
+        if (currentGame !== gameId) {
+            return;
+        }
         acceptingInput = true;
         document.getElementById("status").textContent = "Your turn!";
     }, sequence.length * (flashTime + pauseTime));
