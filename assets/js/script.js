@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let pads = document.getElementsByClassName("pad");
 
-    for (let i = 0; i < pads.length; i++) {
+    for (let i = 0; i < pads.length; i += 1) {
         pads[i].addEventListener("click", padClicked);
     }
 
@@ -94,7 +94,7 @@ function playSequence() {
 
     let currentGame = gameId;
 
-    for (let i = 0; i < sequence.length; i++) {
+    for (let i = 0; i < sequence.length; i += 1) {
         flashPadLater(sequence[i], i * (flashTime + pauseTime), currentGame);
     }
 
@@ -139,7 +139,7 @@ function stopTurnTimer() {
  * updating the round number then playing the sequence
  */
 function nextRound() {
-    round++;
+    round += 1;
     document.getElementById("round").textContent = round;
     addRandomStep();
     document.getElementById("status").textContent = "Watch the pattern...";
@@ -150,7 +150,7 @@ function nextRound() {
  * Starts a new game from round 1
  */
 function startGame() {
-    gameId++;
+    gameId += 1;
     stopTurnTimer();
 
     document.getElementById("start-button").blur();
@@ -171,7 +171,7 @@ function checkPress(padNumber) {
     flashPad(padNumber);
 
     if (padNumber === sequence[playerIndex]) {
-        playerIndex++;
+        playerIndex += 1;
 
         if (playerIndex === sequence.length) {
             stopTurnTimer();
