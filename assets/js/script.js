@@ -7,6 +7,7 @@ let bestRound = 0;
 let acceptingInput = false;
 let flashTime = 500;
 let pauseTime = 300;
+let gameId = 0;
 
 // Wait for the DOM to finish loading before running the game
 
@@ -108,6 +109,8 @@ function nextRound() {
  * Starts a new game from round 1
  */
 function startGame() {
+
+    gameId++;
 
     document.getElementById("start-button").blur();
 
