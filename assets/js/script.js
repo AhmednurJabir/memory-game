@@ -18,7 +18,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
     for (let i = 0; i < pads.length; i++) {
         pads[i].addEventListener("click", function() {
-            checkPress(i);
+            let padNumber = parseInt(this.id.slice(-1));
+            checkPress(padNumber);
         });
     }
 
