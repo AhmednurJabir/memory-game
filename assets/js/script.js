@@ -145,7 +145,11 @@ function checkPress(padNumber) {
         if (playerIndex === sequence.length) {
             acceptingInput = false;
             document.getElementById("status").textContent = "Well done! Get ready for the next round...";
+            let currentGame = gameId;
             setTimeout(function() {
+                if (currentGame !== gameId) {
+                    return;
+                }
                 nextRound();
             }, 1000);
         }
