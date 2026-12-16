@@ -158,6 +158,25 @@ nav a:hover {
     font-weight: bold;
 }
 
+/* Footer */
+
+footer {
+    margin: 1rem 0;
+}
+
+footer p {
+    margin: 0 0 0.5rem 0;
+}
+
+footer a {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+footer a:hover {
+    color: var(--primary-color-dark);
+}
+
 /* Media Queries */
 
 /* Small devices (phones, up to 520px) */
