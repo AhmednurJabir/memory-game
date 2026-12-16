@@ -144,6 +144,7 @@ function nextRound() {
 function startGame() {
 
     gameId++;
+    stopTurnTimer();
 
     document.getElementById("start-button").blur();
 
@@ -189,6 +190,7 @@ function checkPress(padNumber) {
  */
 function gameOver(message) {
 
+    stopTurnTimer();
     acceptingInput = false;
     document.getElementById("status").textContent = message;
 
