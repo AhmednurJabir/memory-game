@@ -8,6 +8,8 @@ let acceptingInput = false;
 let flashTime = 500;
 let pauseTime = 300;
 let gameId = 0;
+let turnTimeLimit = 5000;
+let turnTimer;
 
 // Wait for the DOM to finish loading before running the game
 
@@ -96,6 +98,29 @@ function playSequence() {
         acceptingInput = true;
         document.getElementById("status").textContent = "Your turn!";
     }, sequence.length * (flashTime + pauseTime));
+
+}
+
+/**
+ * Starts (or restarts) the countdown for the player's next press
+ * If it reaches zero, the game ends
+ */
+function startTurnTimer() {
+
+    clearTimeout(turnTimer);
+
+    turnTimer = setTimeout(function() {
+        gameOver(`Time's up! You reached round ${round}. Press Start to play again.`);
+    }, turnTimeLimit);
+
+}
+
+/**
+ * Stops the countdown
+ */
+function stopTurnTimer() {
+
+    clearTimeout(turnTimer);
 
 }
 
