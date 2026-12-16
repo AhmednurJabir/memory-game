@@ -74,7 +74,7 @@ nav a:hover {
     cursor: pointer;
 }
 
-/* Pad colors */
+/* Pad colours */
 
 #pad-0 {
     border-color: var(--pad-green);
@@ -96,7 +96,7 @@ nav a:hover {
     color: var(--pad-red);
 }
 
-/* Lit state -- Makes the pad fill in with its color when it flashes */
+/* Lit state -- Makes the pad fill in with its colour when it flashes */
 
 #pad-0.lit {
     background-color: var(--pad-green);
@@ -197,7 +197,7 @@ footer a:hover {
         font-size: 2.2rem;
     }
 
-    #game-board{
+    #game-board {
         gap: 1rem;
         display: grid;
         grid-template-columns: repeat(2, auto);
@@ -225,5 +225,9 @@ footer a:hover {
         width: 240px;
         height: 240px;
         font-size: 3rem;
+    }
+
+    .rules {
+        font-size: 1.1rem;
     }
 }
