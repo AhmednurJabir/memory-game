@@ -23,6 +23,23 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    document.addEventListener("keydown", function(event) {
+
+        if (event.repeat) {
+            return;
+        }
+
+        if (event.key === "1") {
+            checkPress(0);
+        } else if (event.key === "2") {
+            checkPress(1);
+        } else if (event.key === "3") {
+            checkPress(2);
+        } else if (event.key === "4") {
+            checkPress(3);
+        }
+    })
+
 });
 
 /**
