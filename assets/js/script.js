@@ -154,18 +154,18 @@ function checkPress(padNumber) {
             }, 1000);
         }
     } else {
-        gameOver();
+        gameOver(`Wrong pad! You reached round ${round}. Press Start to play again.`);
     }
 
 }
 
 /**
- * Ends the game and tells the player which round they ended on/reached
+ * Ends the game, shows the given message and updates the best round
  */
-function gameOver() {
+function gameOver(message) {
 
     acceptingInput = false;
-    document.getElementById("status").textContent = `Wrong pad! You reached round ${round}. Press Start to play again.`;
+    document.getElementById("status").textContent = message;
 
     if (round > bestRound) {
         bestRound = round;
