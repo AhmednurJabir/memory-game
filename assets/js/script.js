@@ -14,7 +14,6 @@ let turnTimer;
 // Wait for the DOM to finish loading before running the game
 
 document.addEventListener("DOMContentLoaded", function () {
-
     document.getElementById("start-button").addEventListener("click", startGame);
 
     let pads = document.getElementsByClassName("pad");
@@ -24,7 +23,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     document.addEventListener("keydown", function (event) {
-
         if (event.repeat) {
             return;
         }
@@ -39,7 +37,6 @@ document.addEventListener("DOMContentLoaded", function () {
             checkPress(3);
         }
     });
-
 });
 
 /**
@@ -47,66 +44,69 @@ document.addEventListener("DOMContentLoaded", function () {
  * Pad numbers start at 0, so 0 is pad-0 (the pad labelled 1), up to 3 for pad-3 (labelled 4).
  */
 function addRandomStep() {
-
     let randomPad = Math.floor(Math.random() * 4);
     sequence.push(randomPad);
-
 }
 
 /**
  * Runs when a pad is clicked: finds which pad it was and checks it
  */
 function padClicked() {
-
     let padNumber = parseInt(this.id.slice(-1));
     this.blur();
     checkPress(padNumber);
-
 }
 
 /**
  * Lights up a pad for a certain amount of time, then turns it off again
  */
 function flashPad(padNumber) {
-
     let pad = document.getElementById("pad-" + padNumber);
     pad.classList.add("lit");
 
     setTimeout(function () {
         pad.classList.remove("lit");
     }, flashTime);
+}
 
+/**
+ * Flashes a pad after a delay, unless a new game has started since
+ */
+function flashPadLater(padNumber, delay, currentGame) {
+    setTimeout(function () {
+        if (currentGame !== gameId) {
+            return;
+        }
+        flashPad(padNumber);
+    }, delay);
 }
 
 /**
  * Plays the sequence by flashing each pad in turn with a short pause between them
  */
 function playSequence() {
-
     acceptingInput = false;
     playerIndex = 0;
 
     let currentGame = gameId;
 
     for (let i = 0; i < sequence.length; i++) {
-        setTimeout(function () {
-            if (currentGame !== gameId) {
-                return;
-            }
-            flashPad(sequence[i]);
-        }, i * (flashTime + pauseTime));
+        flashPadLater(sequence[i], i * (flashTime + pauseTime), currentGame);
     }
 
     // Lets the player start clicking once the last pad is no longer lit
-    setTimeout(function () {
-        if (currentGame !== gameId) {
-            return;
-        }
-        acceptingInput = true;
-        document.getElementById("status").textContent = `Go! ${turnTimeLimit / 1000} seconds per pad`;
-        startTurnTimer();
-    }, sequence.length * (flashTime + pauseTime));
-
+    setTimeout(
+        function () {
+            if (currentGame !== gameId) {
+                return;
+            }
+            acceptingInput = true;
+            document.getElementById("status").textContent =
+                `Go! ${turnTimeLimit / 1000} seconds per pad`;
+            startTurnTimer();
+        },
+        sequence.length * (flashTime + pauseTime),
+    );
 }
 
 /**
@@ -114,22 +114,20 @@ function playSequence() {
  * If it reaches zero, the game ends
  */
 function startTurnTimer() {
-
     clearTimeout(turnTimer);
 
     turnTimer = setTimeout(function () {
-        gameOver(`Time's up! You reached round ${round}. Press Start to play again.`);
+        gameOver(
+            `Time's up! You reached round ${round}. Press Start to play again.`
+        );
     }, turnTimeLimit);
-
 }
 
 /**
  * Stops the countdown
  */
 function stopTurnTimer() {
-
     clearTimeout(turnTimer);
-
 }
 
 /**
@@ -137,20 +135,17 @@ function stopTurnTimer() {
  * then playing the sequence
  */
 function nextRound() {
-
     round++;
     document.getElementById("round").textContent = round;
     addRandomStep();
     document.getElementById("status").textContent = "Watch the pattern...";
     playSequence();
-
 }
 
 /**
  * Starts a new game from round 1
  */
 function startGame() {
-
     gameId++;
     stopTurnTimer();
 
@@ -159,14 +154,12 @@ function startGame() {
     sequence = [];
     round = 0;
     nextRound();
-
 }
 
 /**
  * Checks the pad the player pressed
  */
 function checkPress(padNumber) {
-
     if (acceptingInput === false) {
         return;
     }
@@ -179,7 +172,8 @@ function checkPress(padNumber) {
         if (playerIndex === sequence.length) {
             stopTurnTimer();
             acceptingInput = false;
-            document.getElementById("status").textContent = "Well done! Get ready for the next round...";
+            document.getElementById("status").textContent =
+                "Well done! Get ready for the next round...";
             let currentGame = gameId;
             setTimeout(function () {
                 if (currentGame !== gameId) {
@@ -191,16 +185,16 @@ function checkPress(padNumber) {
             startTurnTimer();
         }
     } else {
-        gameOver(`Wrong pad! You reached round ${round}. Press Start to play again.`);
+        gameOver(
+            `Wrong pad! You reached round ${round}. Press Start to play again.`
+        );
     }
-
 }
 
 /**
  * Ends the game, shows the given message and updates the best round
  */
 function gameOver(message) {
-
     stopTurnTimer();
     acceptingInput = false;
     document.getElementById("status").textContent = message;
@@ -209,5 +203,4 @@ function gameOver(message) {
         bestRound = round;
         document.getElementById("best").textContent = bestRound;
     }
-
 }
