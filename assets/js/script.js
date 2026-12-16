@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", function() {
     for (let i = 0; i < pads.length; i++) {
         pads[i].addEventListener("click", function() {
             let padNumber = parseInt(this.id.slice(-1));
+            this.blur();
             checkPress(padNumber);
         });
     }
@@ -107,6 +108,8 @@ function nextRound() {
  * Starts a new game from round 1
  */
 function startGame() {
+
+    document.getElementById("start-button").blur();
 
     sequence = [];
     round = 0;
