@@ -20,7 +20,7 @@
 
     <header>
         <h1>
-            <img src="assets/images/apple-touch-icon.png" alt="Four colored rings overlapping" class="logo"> 
+            <img src="assets/images/apple-touch-icon.png" alt="Four colored rings overlapping" class="logo">
             Memory Game
         </h1>
         <nav aria-label="Main navigation">
@@ -34,9 +34,6 @@
     <main>
         <p id="status">Press start to begin</p>
 
-        <p class="score">Round: <span id="round">0</span></p>
-        <p class="score">Best round: <span id="best">0</span></p>
-
         <div id="game-board">
             <button class="pad" id="pad-0">1</button>
             <button class="pad" id="pad-1">2</button>
@@ -44,7 +41,11 @@
             <button class="pad" id="pad-3">4</button>
         </div>
 
-        <button id="start-button">Start</button>
+        <div id="controls-row">
+            <p>Round: <span id="round">0</span></p>
+            <button id="start-button">Start</button>
+            <p>Best: <span id="best">0</span></p>
+        </div>
 
     </main>
 

@@ -144,10 +144,17 @@ nav a:hover {
     background-color: var(--primary-color-dark);
 }
 
-.score {
-    font-weight: bold;
-    display: inline-block;
-    margin: 0.5rem 1.5rem;
+/* Round counter, start button and best round all on one row */
+
+#controls-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+#controls-row p {
+    margin: 0;
 }
 
 /* Media Queries */
@@ -179,7 +186,7 @@ nav a:hover {
     }
 
     body {
-        zoom: 0.74;
+        zoom: 0.78;
     }
 
     .pad {
