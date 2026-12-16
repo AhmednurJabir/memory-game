@@ -177,6 +177,18 @@ footer a:hover {
     color: var(--primary-color-dark);
 }
 
+/* How to play page */
+
+.rules {
+    max-width: 600px;
+    margin: 0 auto 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.rules ol {
+    text-align: left;
+}
+
 /* Media Queries */
 
 /* Small devices (phones, up to 520px) */
