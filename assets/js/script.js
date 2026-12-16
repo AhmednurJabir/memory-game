@@ -169,6 +169,7 @@ function checkPress(padNumber) {
         playerIndex++;
 
         if (playerIndex === sequence.length) {
+            stopTurnTimer();
             acceptingInput = false;
             document.getElementById("status").textContent = "Well done! Get ready for the next round...";
             let currentGame = gameId;
@@ -178,6 +179,8 @@ function checkPress(padNumber) {
                 }
                 nextRound();
             }, 1000);
+        } else {
+            startTurnTimer();
         }
     } else {
         gameOver(`Wrong pad! You reached round ${round}. Press Start to play again.`);
