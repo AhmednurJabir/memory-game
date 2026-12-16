@@ -132,4 +132,9 @@ function gameOver() {
     acceptingInput = false;
     document.getElementById("status").textContent = `Wrong pad! You reached round ${round}. Press Start to play again.`;
 
+    if (round > bestRound) {
+        bestRound = round;
+        document.getElementById("best").textContent = bestRound;
+    }
+
 }
