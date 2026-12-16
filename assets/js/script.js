@@ -106,8 +106,8 @@ function playSequence() {
                 return;
             }
             acceptingInput = true;
-            document.getElementById("status").textContent =
-                `Go! ${turnTimeLimit / 1000} seconds per pad`;
+            let goMessage = `Go! ${turnTimeLimit / 1000} seconds per pad`;
+            document.getElementById("status").textContent = goMessage;
             startTurnTimer();
         },
         sequence.length * (flashTime + pauseTime)
@@ -177,8 +177,8 @@ function checkPress(padNumber) {
         if (playerIndex === sequence.length) {
             stopTurnTimer();
             acceptingInput = false;
-            document.getElementById("status").textContent =
-                "Well done! Get ready for the next round...";
+            let doneMessage = "Well done! Get ready for the next round...";
+            document.getElementById("status").textContent = doneMessage;
             let currentGame = gameId;
             setTimeout(function () {
                 if (currentGame !== gameId) {
