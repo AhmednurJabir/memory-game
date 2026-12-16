@@ -1,4 +1,5 @@
-/*jslint browser */
+/* jshint esversion: 6 */
+/*global document, setTimeout, clearTimeout */
 // Game state
 
 let sequence = [];
