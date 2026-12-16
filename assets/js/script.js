@@ -53,9 +53,10 @@ function addRandomStep() {
 /**
  * Runs when a pad is clicked: finds which pad it was and checks it
  */
-function padClicked() {
-    let padNumber = parseInt(this.id.slice(-1));
-    this.blur();
+function padClicked(event) {
+    let pad = event.currentTarget;
+    let padNumber = parseInt(pad.id.slice(-1), 10);
+    pad.blur();
     checkPress(padNumber);
 }
 
