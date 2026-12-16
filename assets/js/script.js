@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function() {
         } else if (event.key === "4") {
             checkPress(3);
         }
-    })
+    });
 
 });
 
