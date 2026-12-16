@@ -1,3 +1,4 @@
+/*jslint browser */
 // Game state
 
 let sequence = [];
