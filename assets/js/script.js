@@ -13,21 +13,17 @@ let turnTimer;
 
 // Wait for the DOM to finish loading before running the game
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("start-button").addEventListener("click", startGame);
 
     let pads = document.getElementsByClassName("pad");
 
     for (let i = 0; i < pads.length; i++) {
-        pads[i].addEventListener("click", function() {
-            let padNumber = parseInt(this.id.slice(-1));
-            this.blur();
-            checkPress(padNumber);
-        });
+        pads[i].addEventListener("click", padClicked);
     }
 
-    document.addEventListener("keydown", function(event) {
+    document.addEventListener("keydown", function (event) {
 
         if (event.repeat) {
             return;
@@ -58,6 +54,17 @@ function addRandomStep() {
 }
 
 /**
+ * Runs when a pad is clicked: finds which pad it was and checks it
+ */
+function padClicked() {
+
+    let padNumber = parseInt(this.id.slice(-1));
+    this.blur();
+    checkPress(padNumber);
+
+}
+
+/**
  * Lights up a pad for a certain amount of time, then turns it off again
  */
 function flashPad(padNumber) {
@@ -65,7 +72,7 @@ function flashPad(padNumber) {
     let pad = document.getElementById("pad-" + padNumber);
     pad.classList.add("lit");
 
-    setTimeout(function() {
+    setTimeout(function () {
         pad.classList.remove("lit");
     }, flashTime);
 
@@ -82,7 +89,7 @@ function playSequence() {
     let currentGame = gameId;
 
     for (let i = 0; i < sequence.length; i++) {
-        setTimeout(function() {
+        setTimeout(function () {
             if (currentGame !== gameId) {
                 return;
             }
@@ -91,7 +98,7 @@ function playSequence() {
     }
 
     // Lets the player start clicking once the last pad is no longer lit
-    setTimeout(function() {
+    setTimeout(function () {
         if (currentGame !== gameId) {
             return;
         }
@@ -110,7 +117,7 @@ function startTurnTimer() {
 
     clearTimeout(turnTimer);
 
-    turnTimer = setTimeout(function() {
+    turnTimer = setTimeout(function () {
         gameOver(`Time's up! You reached round ${round}. Press Start to play again.`);
     }, turnTimeLimit);
 
@@ -174,7 +181,7 @@ function checkPress(padNumber) {
             acceptingInput = false;
             document.getElementById("status").textContent = "Well done! Get ready for the next round...";
             let currentGame = gameId;
-            setTimeout(function() {
+            setTimeout(function () {
                 if (currentGame !== gameId) {
                     return;
                 }
